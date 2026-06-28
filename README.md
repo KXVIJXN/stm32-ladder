@@ -1,1 +1,71 @@
-# stm32-ladder
+# STM32 Bare-Metal Ladder
+
+Bare-metal firmware for the STM32F446RE (NUCLEO-F446RE) demonstrating direct
+peripheral control for embedded medical device development.
+
+## Goal
+
+A versioned ladder of bare-metal STM32 milestones, each committed and tagged.
+No HAL abstraction unless explicitly used as a fallback with register notes.
+Every peripheral is configured by writing to the reference manual registers
+directly.
+
+## Relevance to Medical Robotics
+
+STM32 Cortex-M4 is widely used in surgical robotics and prosthetic control
+systems (CMR Versius, Open Bionics Hero Arm). This ladder builds the register
+fluency required to write, debug, and review firmware in that context.
+
+## Hardware
+
+- NUCLEO-F446RE (STM32F446RE, Cortex-M4F, 180 MHz)
+- Onboard ST-LINK v2 (SWD debugger, no external hardware needed)
+- Onboard LED: PA5
+
+## Planned Circuit (extends per milestone)
+
+| Milestone | Additional hardware |
+| --------- | ------------------- |
+| v0.1 to v0.2 | None (onboard LED + UART over ST-LINK virtual COM) |
+| v0.3 | MPU6050 GY-521 over I2C (SDA: PB7, SCL: PB6) |
+| v0.4 | Voltage input on PA0 (ADC1 CH0), DMA to memory |
+| v0.5 | FreeRTOS, no additional hardware |
+
+## Milestone Ladder
+
+| Tag | Deliverable | Status |
+| --- | ----------- | ------ |
+| v0.1 | Blink via RCC + GPIOA register writes; SysTick 1 ms delay | Pending (board in transit) |
+| v0.2 | UART2 send + receive via USART registers; printf retargeted | Pending |
+| v0.3 | MPU6050 over I2C1, manual register init; decoded I2C capture | Pending |
+| v0.4 | ADC1 at 1 kHz on hardware timer, DMA to circular buffer | Pending |
+| v0.5 | FreeRTOS: 2 tasks, queue, ISR-to-task notification | Pending |
+
+## Planned Firmware Architecture (v0.1)
+startup_stm32f446.s   — vector table, reset handler
+main.c
+SystemClock_Config() — RCC registers: HSE, PLL, AHB/APB dividers
+GPIO_Init()          — RCC->AHB1ENR, GPIOA->MODER, ODR
+SysTick_Init()       — SysTick->LOAD, CTRL
+while(1): toggle PA5 with 500 ms SysTick delay
+Each subsequent milestone extends this; earlier peripherals remain
+configured and running.
+
+## Engineering Decisions
+
+- **Register-level over HAL/LL:** The goal is register fluency, not
+  application delivery. HAL fallback is permitted under R5 (2-day stall rule)
+  with a note on which registers the library touches.
+- **STM32F446RE over lower-spec parts:** Matches hardware used in commercial
+  surgical robotics controllers. Cortex-M4F with FPU is common in this sector.
+
+## Captures Folder
+
+`/captures` — committed screenshots: UART decode, I2C transaction, ADC
+timing toggle, 3.3V rail at bring-up.
+
+## Reference
+
+- STM32F446RE Reference Manual (RM0390)
+- STM32 Step-by-Step guide, parts 1-2 (ST)
+- NUCLEO-F446RE user manual (UM1724)
