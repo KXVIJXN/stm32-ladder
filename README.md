@@ -35,7 +35,7 @@ fluency required to write, debug, and review firmware in that context.
 
 | Tag | Deliverable | Status |
 | --- | ----------- | ------ |
-| v0.1 | Blink via RCC + GPIOA register writes; SysTick 1 ms delay | Pending (board in transit) |
+| v0.1 | Blink via RCC + GPIOA register writes; SysTick 1 ms delay | WIP |
 | v0.2 | UART2 send + receive via USART registers; printf retargeted | Pending |
 | v0.3 | MPU6050 over I2C1, manual register init; decoded I2C capture | Pending |
 | v0.4 | ADC1 at 1 kHz on hardware timer, DMA to circular buffer | Pending |
@@ -69,3 +69,16 @@ timing toggle, 3.3V rail at bring-up.
 - STM32F446RE Reference Manual (RM0390)
 - STM32 Step-by-Step guide, parts 1-2 (ST)
 - NUCLEO-F446RE user manual (UM1724)
+
+
+**Board Anatomy**
+
+The NUCLEO-F446RE is currently powered by the host machine's USB. The board has the option of supplying two different voltages: 5V, accessible via the 5V pin, and 3.3V, accessible via the 3V3 pin. This is achieved by a step-down regulator named U4 on the board.
+
+The start sequence is as follows: the board initially requests 100mA from the host machine. If that is successful, an LED turns on indicating the ST-LINK has been powered. Following that, the board requests up to a total of 300mA to finish the booting process; this is shown by LD3 turning on, confirming that the STM32 chip (target chip) is powered.
+
+During testing, the 5V pin correctly produced 5V, however the 3V3 pin produced 3.2V instead of the expected 3.3V. This could be down to tolerance on the multimeter used (ANENG DT9205A). This is not a problem, as it is within the acceptable variance of ±0.1V from the expected value. When testing continuity between the two ground pins, an audible beep was achieved (the multimeter's indicator for good continuity), with a recorded reading of 0.1 ohms.
+
+
+
+
