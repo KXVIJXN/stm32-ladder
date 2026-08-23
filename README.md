@@ -95,3 +95,13 @@ ODR — output data register. If you're writing to turn on an LED, you would wri
 Gate: teach-back passed cold, 23 Aug 2026.
 
 
+## B1 — Bench LED, predict-then-measure
+5V supply (NUCLEO 5V pin), 220Ω resistor, red LED (~2V forward voltage assumed).
+Predicted: I = (5V - 2V) / 220Ω ≈ 13.6mA
+Measured: 13.1mA (multimeter, DC current mode, 20mA range)
+Match: close, within expected tolerance for LED Vf and resistor variance.
+Gate: predict-then-measure completed, 23 Aug 2026.
+
+<img width="3024" height="4032" alt="unnamed" src="https://github.com/user-attachments/assets/879f96ea-0ff2-4cf8-912f-fea992551831" />
+
+
