@@ -82,3 +82,16 @@ During testing, the 5V pin correctly produced 5V, however the 3V3 pin produced 3
 
 
 
+**What a register actually is**
+
+A register is a location within a specific MCU, which you can directly read and write a value that directly reports or changes the state of a specific hardware on the board. It is not just storage, like a normal memory location.
+
+Example: if you were trying to light an LED based on a button state.
+
+IDR — input data register. If you were to click the button, it will change the value at the register that the button is sitting on, which you can then read via software and perform an action.
+
+ODR — output data register. If you're writing to turn on an LED, you would write to the GPIOA ODR, which would in turn turn the LED on by sending voltage to that bit.
+
+Gate: teach-back passed cold, 23 Aug 2026.
+
+
